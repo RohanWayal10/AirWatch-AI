@@ -1,20 +1,44 @@
-# AirWatch AI 🌍
-### Multi-Station PM2.5 Intelligence & Next-Hour Forecasting
+# 🌍 AirWatch AI
+### Multi-Station Air Pollution Intelligence & PM2.5 Forecasting
 
-AirWatch AI is a Data Science and Machine Learning project focused on analysing air pollution patterns and forecasting next-hour PM2.5 concentrations across selected monitoring stations in India.
+[![Python](https://img.shields.io/badge/Python-3.12-blue)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red)](https://streamlit.io/)
+[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-orange)](https://scikit-learn.org/)
+[![Status](https://img.shields.io/badge/Status-Deployed-success)](https://airwatch-ai-rohanwayal.streamlit.app/)
 
-The project combines air-quality data collection, exploratory data analysis, data quality screening, feature engineering, and machine learning to investigate short-term PM2.5 trends.
+**AirWatch AI** is a data science and machine learning project designed to analyze multi-station PM2.5 air pollution observations across India and explore next-hour pollution forecasting.
 
-> **Project status:** Data Science & ML Prototype — Version 1.0
+It combines data collection, data quality validation, exploratory data analysis, feature engineering, machine learning, and an interactive Streamlit dashboard.
 
-## 🎯 Objectives
+## 🚀 Live Demo
 
-- Collect air-quality observations from OpenAQ.
-- Analyse PM2.5 trends across multiple monitoring stations.
-- Investigate missing data and unusually high observations.
-- Engineer time-series features for forecasting.
-- Develop and compare machine learning models.
-- Evaluate forecasting performance across different stations.
+**[Open AirWatch AI Dashboard](https://airwatch-ai-rohanwayal.streamlit.app/)**
+
+Explore historical PM2.5 trends, compare monitoring stations, and inspect data quality through the interactive dashboard.
+
+## 📌 Project Highlights
+
+- 8,734 PM2.5 observations analyzed.
+- 14 monitoring stations across India.
+- Data collection using OpenAQ API v3.
+- Data validation and anomaly screening.
+- Station-wise pollution analysis.
+- Time-series feature engineering.
+- Machine learning model comparison.
+- Interactive Streamlit dashboard.
+- Saved HistGradientBoosting model artifact.
+
+## 🎯 Problem Statement
+
+Air pollution varies across locations and time. Understanding these variations requires reliable monitoring data, systematic data quality checks, and predictive analysis.
+
+AirWatch AI aims to:
+
+- Analyze PM2.5 concentration patterns across multiple monitoring stations.
+- Identify unusually high observations for further investigation.
+- Understand missing data and station-level data availability.
+- Develop machine learning models for next-hour PM2.5 prediction.
+- Present insights through an interactive dashboard.
 
 ## 📊 Dataset Overview
 
@@ -22,77 +46,83 @@ The project combines air-quality data collection, exploratory data analysis, dat
 |---|---|
 | Data source | OpenAQ API v3 |
 | Parameter | PM2.5 |
-| Audit dataset records | 8,734 |
 | Monitoring stations | 14 |
 | Sensors | 14 |
+| Total observations | 8,734 |
 | Observation period | November–December 2026 |
 | Forecast horizon | Next hour |
+| Geographic coverage | Selected stations across India |
 
-The audit dataset contains 8,734 observations from 14 selected stations.
-
-The forecasting workflow uses a separate hourly modelling dataset. Dataset sizes differ because of temporal alignment, feature engineering, missing observations, and chronological splitting.
+The dataset contains historical monitoring observations. It is not a complete representation of India's air quality.
 
 ## 🧹 Data Quality & Screening
 
-The project includes:
+The project includes a dedicated data validation and screening workflow.
 
-- Missing-value and invalid-timestamp checks.
-- Duplicate sensor-timestamp detection.
-- Negative PM2.5 value checks.
-- Coverage metadata validation.
-- Station-wise missing-data analysis.
-- Investigation of unusually high observations.
-- Data retention and screening policies.
+### Validation checks
 
-Project-defined screening thresholds:
+- Missing sensor IDs and station names.
+- Missing and negative PM2.5 values.
+- Invalid timestamps.
+- Duplicate sensor-timestamp records.
+- Invalid coverage percentages.
+- Invalid observed and expected counts.
 
-| PM2.5 concentration | Screening category |
+### PM2.5 screening
+
+| Screening category | Project threshold |
 |---|---|
-| ≤ 300 µg/m³ | Within project threshold |
-| > 300 and ≤ 500 µg/m³ | High PM2.5 |
-| > 500 µg/m³ | Very high PM2.5 |
+| Within project threshold | ≤300 µg/m³ |
+| High PM2.5 | >300 and ≤500 µg/m³ |
+| Very high PM2.5 | >500 µg/m³ |
 
-These are project screening thresholds, not official AQI categories or confirmed sensor-quality limits.
+These are project-level screening thresholds, not official AQI categories or confirmed sensor-error thresholds.
 
-High observations are retained for further investigation rather than automatically deleted.
+All observations were retained. Unusual observations were flagged for investigation rather than automatically deleted.
 
 ## 🔍 Exploratory Data Analysis
 
-EDA covers:
+EDA includes:
 
-- Station-wise descriptive statistics.
-- PM2.5 distribution analysis.
-- Temporal pollution patterns.
-- Pairwise station correlations.
-- Missing hourly observations.
-- Daily data coverage.
-- Comparison of station-level pollution patterns.
+- Station-wise average and maximum PM2.5.
+- Distribution and variability analysis.
+- Missing-data and hourly coverage analysis.
+- Inter-station correlation analysis.
+- High-concentration episode investigation.
+- Time-based pollution trend analysis.
+
+Special investigation was conducted for Araria, Kargil, and Vindhyachal due to unusual observations and data-quality concerns.
 
 ## ⚙️ Feature Engineering
 
-The forecasting pipeline includes:
+Features were constructed for next-hour forecasting.
 
-- Current PM2.5 concentration.
-- Lag features: 1, 3, 6 and 24 hours.
-- Six-hour rolling mean.
-- Hour of day.
-- Day of week.
-- Weekend indicator.
-- Cyclical hour encoding using sine and cosine.
-- Station identity as a categorical feature.
+| Feature | Description |
+|---|---|
+| current_pm25 | Current PM2.5 observation |
+| lag_1 | Previous-hour observation |
+| lag_3 | Three-hour lag |
+| lag_6 | Six-hour lag |
+| lag_24 | Twenty-four-hour lag |
+| rolling_mean_6h | Previous six-hour rolling average |
+| hour | Hour of day |
+| day_of_week | Day of week |
+| is_weekend | Weekend indicator |
+| hour_sin / hour_cos | Cyclical hour encoding |
+| station_name | Monitoring station identifier |
 
-**Prediction target:** PM2.5 concentration at the next hourly observation.
+Missing observations were not automatically replaced with zero.
 
-## 🤖 Machine Learning Models
+## 🤖 Machine Learning
 
-Four approaches were evaluated:
+The project compared multiple regression approaches:
 
-1. Persistence Baseline
-2. Linear Regression
-3. Random Forest Regressor
-4. HistGradientBoosting Regressor
+- Persistence baseline
+- Linear Regression
+- Random Forest Regressor
+- HistGradientBoosting Regressor
 
-### Validation Results
+### Validation results
 
 | Model | MAE | RMSE | R² |
 |---|---:|---:|---:|
@@ -101,9 +131,9 @@ Four approaches were evaluated:
 | Random Forest | 9.677 | 22.181 | 0.875 |
 | HistGradientBoosting | 9.835 | 20.829 | 0.889 |
 
-HistGradientBoosting was provisionally selected based on its validation RMSE and R².
+HistGradientBoosting was provisionally selected based on validation RMSE and R².
 
-### Final Test Results
+### Final test evaluation
 
 | Metric | Result |
 |---|---:|
@@ -112,87 +142,80 @@ HistGradientBoosting was provisionally selected based on its validation RMSE and
 | R² | 0.884 |
 | Test samples | 762 |
 
-The persistence baseline achieved a test MAE of 9.109 µg/m³. HistGradientBoosting improved MAE by approximately 2.72%.
+The model achieved a modest aggregate MAE improvement over the persistence baseline. Performance varied across stations, so the overall metrics should not be interpreted as uniform accuracy across locations.
 
-The improvement is modest and should not be interpreted as proof of strong operational forecasting performance.
+## 📈 Interactive Dashboard
 
-## 📍 Station-Wise Evaluation
+The Streamlit dashboard currently includes:
 
-The model demonstrates varying performance across stations.
+- Environmental intelligence overview.
+- PM2.5 historical trend visualization.
+- Station-wise average PM2.5 comparison.
+- Individual station analytics.
+- Data quality monitoring.
+- Investigation records.
 
-Higher test MAE values were observed at:
+The trained model is included as a saved artifact. Interactive next-hour prediction is a planned dashboard enhancement, not a currently available live forecast.
 
-- Araria: 23.075 µg/m³
-- Kargil: 17.696 µg/m³
-- Jaisalmer: 13.909 µg/m³
-- Vindhyachal: 13.638 µg/m³
+## 🛠️ Technology Stack
 
-This highlights the importance of station-level evaluation rather than relying only on aggregate metrics.
+| Category | Tools |
+|---|---|
+| Programming | Python |
+| Data Processing | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn, Plotly |
+| Machine Learning | Scikit-learn |
+| API | OpenAQ API v3 |
+| Dashboard | Streamlit |
+| Model Storage | Joblib |
+| Development | Jupyter Notebook, Anaconda |
+| Version Control | Git, GitHub |
+| Deployment | Streamlit Community Cloud |
 
-## 🏗️ Project Structure
+## 📁 Project Structure
 
 ```text
 AirWatch_AI/
 │
-├── data/
-│   ├── raw/
-│   └── processed/
+├── app/
+│   ├── app.py
+│   └── data/
+│       └── india_pm25_dashboard.csv
 │
 ├── notebooks/
 │   ├── 01_data_collection.ipynb
 │   ├── 02_exploratory_data_analysis.ipynb
 │   └── 03_feature_engineering.ipynb
 │
-├── src/
 ├── models/
-├── app/
-├── reports/
-│   ├── daily_coverage_summary.csv
-│   ├── data_validation_report.csv
-│   ├── pm25_screening_summary.csv
-│   ├── station_screening_summary.csv
-│   ├── station_missing_data_summary.csv
-│   ├── dataset_metadata.json
-│   └── model_error_analysis.md
+│   └── airwatch_hgb_model.joblib
 │
-├── tests/
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── reports/
+│
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-## 🛠️ Technology Stack
+## 💻 Run Locally
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Plotly
-- Scikit-learn
-- Jupyter Notebook
-- OpenAQ API v3
-
-## 🚀 Getting Started
-
-### 1. Clone the repository
+### 1. Clone repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd AirWatch_AI
+git clone https://github.com/RohanWayal10/AirWatch-AI.git
+cd AirWatch-AI
 ```
 
-### 2. Create a virtual environment
+### 2. Create environment
 
 ```bash
-python -m venv .venv
-```
-
-Activate it on Windows:
-
-```bash
-.venv\Scripts\activate
+conda create -n airwatch python=3.12
+conda activate airwatch
 ```
 
 ### 3. Install dependencies
@@ -201,65 +224,53 @@ Activate it on Windows:
 pip install -r requirements.txt
 ```
 
-### 4. Configure API credentials
-
-Create a `.env` file in the project root:
-
-```env
-OPENAQ_API_KEY=your_api_key_here
-```
-
-Never commit your actual `.env` file or API key.
-
-### 5. Launch Jupyter Notebook
+### 4. Run dashboard
 
 ```bash
-jupyter notebook
+streamlit run app/app.py
 ```
 
-Run the notebooks in sequence when reproducing the workflow. Existing processed datasets and reports can also be inspected independently.
+Open the local URL provided by Streamlit in your browser.
 
 ## ⚠️ Limitations
 
 - The dataset covers a limited observation period.
 - Only 14 monitoring stations are included.
-- Missing-data levels differ between stations.
-- Model performance varies across locations.
-- High-concentration observations can produce substantial prediction errors.
-- External weather and meteorological variables are not included.
-- Generalisation to unseen stations has not been established.
-- The current model predicts one hour ahead only.
-- The prototype is not a real-time public pollution alert system.
+- Station-level data availability varies.
+- Missing observations can affect feature availability.
+- The model's performance varies between stations.
+- Meteorological variables such as wind speed, wind direction, and temperature are not yet incorporated.
+- Generalization to unseen monitoring stations has not been established.
+- The dashboard uses historical data and is not a live pollution monitoring service.
 
-## 🔮 Future Scope
+## 🔮 Future Improvements
 
-### Data Science & Machine Learning
-- Expand historical data collection.
-- Add meteorological and weather variables.
-- Improve station-level model performance.
-- Investigate additional time-series forecasting methods.
-
-### Deep Learning
-- Explore LSTM and other sequence models.
-- Evaluate temporal deep learning architectures.
-
-### Generative AI
-- Build a pollution intelligence assistant.
-- Add retrieval-augmented generation (RAG) for environmental information.
-
-### Deployment & MLOps
-- Develop an interactive monitoring dashboard.
-- Build automated data ingestion.
-- Add model monitoring and scheduled forecasting.
-
-## 📄 Reports
-
-Detailed reports are available in the `reports/` directory, including data validation, screening, missing-data analysis, metadata, and model error analysis.
-
-## ⚖️ Disclaimer
-
-AirWatch AI is an educational and portfolio-oriented research prototype. Its predictions are not official air-quality measurements, regulatory assessments, or health advisories.
+- Integrate meteorological data.
+- Improve next-hour forecasting.
+- Evaluate station-specific models.
+- Add explainable AI using SHAP.
+- Add pollution episode detection.
+- Develop weather-aware pollution analysis.
+- Introduce automated data ingestion and monitoring.
+- Explore Deep Learning and advanced time-series models.
+- Extend the platform with LLM/RAG-based environmental insights.
 
 ## 👨‍💻 Author
 
-Developed as an independent Data Science and Machine Learning portfolio project.
+**Rohan Wayal**
+
+BE Information Technology | Aspiring Data Scientist & ML Engineer
+
+GitHub: [RohanWayal10](https://github.com/RohanWayal10)
+
+Project Repository: [AirWatch AI](https://github.com/RohanWayal10/AirWatch-AI)
+
+## 📜 Disclaimer
+
+AirWatch AI is an educational and portfolio-oriented data science project. Its outputs are intended for analytical and experimental purposes only.
+
+It is not an official AQI reporting platform, public health advisory system, or real-time pollution alert service.
+
+---
+
+**Built with Python, Data Science, Machine Learning, and curiosity for real-world environmental problems.**

@@ -1,0 +1,17 @@
+{
+    "project": "AirWatch AI",
+    "dataset_name": "india_pm25_retention_screened",
+    "dataset_version": "1.0",
+    "created_at_utc": "2026-12-18T09:55:09.048710+00:00",
+    "total_records": 8734,
+    "total_stations": 14,
+    "total_sensors": 14,
+    "parameter": "PM2.5",
+    "screening_thresholds": {
+        "high_pm25": ">300 and <=500",
+        "very_high_pm25": ">500"
+    },
+    "retention_policy": "All observations retained",
+    "missing_data_policy": "No zero-filling or automatic interpolation",
+    "source_file": "india_pm25_15stations_30days.csv"
+}

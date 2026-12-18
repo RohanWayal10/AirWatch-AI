@@ -1,0 +1,15 @@
+station_name,total_readings,mean_pm25,max_pm25,high_readings,very_high_readings,high_reading_percent
+Araria,648,226.6645061728395,614.0,217,8,33.48765432098765
+"Vindhyachal STPS, Singrauli - MPPCB",572,84.06573426573426,352.0,9,0,1.5734265734265735
+"Kargil, Ladakh",595,55.831932773109244,455.0,6,0,1.0084033613445378
+"Elamkulam, Malappuram - Kerala ELWOIC",720,67.02569444444444,238.0,0,0,0.0
+"Phase-4 GIDC, Vatva - GPCB",630,67.35084126984127,236.0,0,0,0.0
+NASA GSFC Rutgers Calib. N8,517,58.943520309477755,167.0,0,0,0.0
+"Royapuram, Chennai - TNPCB",613,42.20434420880913,142.0,0,0,0.0
+"SVSPA Campus, Barrackpore - WBPCB",657,51.57496194824962,114.0,0,0,0.0
+"Shivaji Nagar, Jhansi - UPPCB",611,34.2952209492635,87.1,0,0,0.0
+"Sadar Bazar, Jaisalmer - RSPCB",650,70.28146153846153,195.0,0,0,0.0
+"Shivneri Colony, Amravati - MPCB",656,37.32010670731707,135.0,0,0,0.0
+"Tarapur, Silchar - PCBA",641,27.466021840873637,58.6,0,0,0.0
+"Vijay Nagar, Sangli - MPCB",613,45.14830342577488,119.0,0,0,0.0
+"Zoo Park, Hyderabad - TSPCB",611,43.07495908346972,86.0,0,0,0.0

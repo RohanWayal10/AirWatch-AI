@@ -1,0 +1,10 @@
+Validation Check,Count
+Total records,8734
+Missing sensor IDs,0
+Missing station names,0
+Missing PM2.5 values,0
+Negative PM2.5 values,0
+Invalid UTC timestamps,0
+Duplicate sensor-timestamp pairs,0
+Coverage outside 0-100%,0
+Invalid observed/expected counts,0
